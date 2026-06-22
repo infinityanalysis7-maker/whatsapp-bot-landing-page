@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WhatsAppBrain — Never lose a customer to slow replies</title>
+<meta name="description" content="WhatsApp auto-reply for Indian small businesses. ₹499/month. 5-minute setup. No coding. No app download.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #FAF6EE;
+  --bg-elev: #FFFFFF;
+  --ink: #1A1815;
+  --ink-soft: #5C574F;
+  --ink-faint: #9B948A;
+  --line: #E8E0CF;
+  --line-soft: #F0E9DA;
+  --green: #25D366;
+  --green-deep: #128C7E;
+  --green-ink: #075E54;
+  --clay: #B8552F;
+  --chat-bg: #ECE5DD;
+  --chat-out: #DCF8C6;
+  --chat-in: #FFFFFF;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+*::selection { background: var(--green); color: var(--ink); }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-size: 16px;
+}
+.container { max-width: 1180px; margin: 0 auto; padding: 0 28px; }
+
+/* NAV */
+nav {
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  background: rgba(250, 246, 238, 0.92);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 50;
+}
+.nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.logo {
+  display: flex; align-items: center; gap: 9px;
+  font-family: 'Fraunces', serif; font-weight: 600;
+  font-size: 20px; letter-spacing: -0.01em;
+  color: var(--ink); text-decoration: none;
+}
+.logo-mark {
+  width: 28px; height: 28px;
+  background: var(--green); border-radius: 8px;
+  display: grid; place-items: center; color: white;
+}
+.nav-right { display: flex; align-items: center; gap: 24px; }
+.nav-links { display: flex; gap: 22px; font-size: 14px; }
+.nav-links a { color: var(--ink-soft); text-decoration: none; font-weight: 500; transition: color 0.15s; }
+.nav-links a:hover { color: var(--ink); }
+.nav-cta {
+  background: var(--ink); color: var(--bg);
+  padding: 9px 18px; border-radius: 999px;
+  font-size: 14px; font-weight: 500; text-decoration: none;
+  border: none; cursor: pointer; font-family: inherit;
+  transition: background 0.15s;
+}
+.nav-cta:hover { background: var(--green-ink); }
+.made-in-india {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-size: 11px; color: var(--ink-soft);
+  font-family: 'JetBrains Mono', monospace;
+}
+.india-dot {
+  width: 9px; height: 9px; border-radius: 50%;
+  background: linear-gradient(180deg, #FF9933 0%, #FF9933 33%, #FFFFFF 33%, #FFFFFF 66%, #138808 66%, #138808 100%);
+  border: 1px solid var(--line);
+  box-shadow: 0 0 0 1.5px var(--bg);
+}
+
+/* HERO */
+.hero { padding: 72px 0 100px; border-bottom: 1px solid var(--line); position: relative; }
+.hero-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 60px; align-items: center; }
+.hero-eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px; color: var(--ink-soft);
+  margin-bottom: 22px; display: flex; align-items: center; gap: 10px;
+}
+.eyebrow-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 0 4px rgba(37, 211, 102, 0.18);
+  animation: pulse 2.4s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 4px rgba(37, 211, 102, 0.18); }
+  50% { box-shadow: 0 0 0 8px rgba(37, 211, 102, 0.05); }
+}
+.hero h1 {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(38px, 5.4vw, 62px);
+  line-height: 1.02; letter-spacing: -0.025em;
+  font-weight: 500; margin-bottom: 22px;
+}
+.hero h1 em { font-style: italic; font-weight: 400; color: var(--green-deep); }
+.hero-sub {
+  font-size: 17px; color: var(--ink-soft);
+  max-width: 470px; margin-bottom: 30px; line-height: 1.6;
+}
+.hero-price {
+  display: inline-flex; align-items: baseline; gap: 6px; margin-bottom: 6px;
+}
+.hero-price .rs {
+  font-family: 'Fraunces', serif; font-size: 34px;
+  font-weight: 500; color: var(--ink); letter-spacing: -0.01em;
+}
+.hero-price .per { font-size: 14px; color: var(--ink-soft); }
+.hero-meta {
+  display: flex; gap: 18px; font-size: 14px;
+  color: var(--ink-soft); margin-bottom: 34px; flex-wrap: wrap;
+}
+.hero-meta span { display: inline-flex; align-items: center; gap: 6px; }
+.hero-meta .sep { color: var(--ink-faint); }
+.hero-cta {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: var(--green); color: var(--green-ink);
+  padding: 14px 26px; border-radius: 999px;
+  font-weight: 600; font-size: 15px; text-decoration: none;
+  border: none; cursor: pointer; font-family: inherit;
+  transition: background 0.15s, transform 0.15s;
+}
+.hero-cta:hover { background: #20bd5a; }
+.hero-note { margin-top: 14px; font-size: 13px; color: var(--ink-faint); }
+
+/* PHONE */
+.phone-wrap { position: relative; max-width: 340px; margin: 0 auto; }
+.phone {
+  background: #1a1815; border-radius: 38px; padding: 9px;
+  box-shadow: 0 30px 60px -20px rgba(26, 24, 21, 0.28), 0 0 0 1px rgba(26, 24, 21, 0.06);
+}
+.phone-screen { background: var(--chat-bg); border-radius: 30px; overflow: hidden; position: relative; }
+.phone-status {
+  background: var(--green-ink); color: white;
+  padding: 8px 18px 6px; font-size: 11px;
+  display: flex; justify-content: space-between;
+  font-family: 'JetBrains Mono', monospace;
+}
+.phone-header {
+  background: var(--green-ink); color: white;
+  padding: 6px 14px 10px; display: flex; align-items: center; gap: 10px;
+}
+.phone-avatar {
+  width: 34px; height: 34px; border-radius: 50%;
+  background: var(--green); display: grid; place-items: center;
+  font-family: 'Fraunces', serif; font-weight: 500;
+  color: var(--green-ink); font-size: 15px;
+}
+.phone-header-info { flex: 1; }
+.phone-header-info .name { font-size: 14px; font-weight: 500; }
+.phone-header-info .status {
+  font-size: 11px; opacity: 0.85;
+  display: flex; align-items: center; gap: 5px; margin-top: 1px;
+}
+.ai-badge {
+  font-size: 9px; background: var(--green); color: var(--green-ink);
+  padding: 1px 5px; border-radius: 3px; font-weight: 700;
+  letter-spacing: 0.04em; font-family: 'JetBrains Mono', monospace;
+}
+.phone-chat {
+  padding: 14px 10px;
+  background-image:
+    radial-gradient(circle at 25% 25%, rgba(0,0,0,0.018) 1px, transparent 1px),
+    radial-gradient(circle at 75% 75%, rgba(0,0,0,0.018) 1px, transparent 1px);
+  background-size: 26px 26px;
+  min-height: 360px;
+}
+.msg {
+  max-width: 80%; padding: 7px 11px; border-radius: 9px;
+  font-size: 13px; line-height: 1.45; margin-bottom: 7px;
+  position: relative; box-shadow: 0 1px 1px rgba(0,0,0,0.06);
+  animation: msgIn 0.5s ease-out backwards;
+}
+.msg.in { background: var(--chat-in); border-top-left-radius: 2px; margin-right: auto; }
+.msg.out { background: var(--chat-out); border-top-right-radius: 2px; margin-left: auto; }
+.msg strong { color: var(--green-ink); font-weight: 600; }
+.msg-time {
+  font-size: 9px; color: var(--ink-faint);
+  float: right; margin-top: 4px; margin-left: 8px;
+  font-family: 'JetBrains Mono', monospace; clear: both;
+}
+@keyframes msgIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+.msg:nth-child(1) { animation-delay: 0.3s; }
+.msg:nth-child(2) { animation-delay: 0.9s; }
+.msg:nth-child(3) { animation-delay: 1.6s; }
+.msg:nth-child(4) { animation-delay: 2.1s; }
+.typing {
+  display: inline-flex; gap: 3px; align-items: center;
+  padding: 9px 12px; background: var(--chat-in);
+  border-radius: 9px; border-top-left-radius: 2px;
+  margin-top: 4px; animation: msgIn 0.5s ease-out 2.7s backwards;
+}
+.typing span {
+  width: 6px; height: 6px; background: var(--ink-faint);
+  border-radius: 50%; animation: typing 1.4s infinite;
+}
+.typing span:nth-child(2) { animation-delay: 0.2s; }
+.typing span:nth-child(3) { animation-delay: 0.4s; }
+@keyframes typing {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+  30% { transform: translateY(-4px); opacity: 1; }
+}
+.phone-input {
+  background: var(--chat-bg); padding: 8px 10px 12px;
+  display: flex; align-items: center; gap: 8px;
+  border-top: 1px solid rgba(0,0,0,0.04);
+}
+.phone-input-box {
+  flex: 1; background: white; border-radius: 20px;
+  padding: 7px 12px; font-size: 12px; color: var(--ink-faint);
+}
+.phone-send {
+  width: 32px; height: 32px; background: var(--green);
+  border-radius: 50%; display: grid; place-items: center; color: white;
+}
+.phone-caption {
+  margin-top: 22px; font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; color: var(--ink-faint);
+  text-align: center; line-height: 1.5;
+}
+
+/* SECTION SHARED */
+.section-eyebrow {
+  font-family: 'JetBrains Mono', monospace; font-size: 12px;
+  color: var(--clay); margin-bottom: 16px; letter-spacing: 0.02em;
+}
+.section-title {
+  font-family: 'Fraunces', serif; font-size: clamp(30px, 4vw, 44px);
+  line-height: 1.05; letter-spacing: -0.02em; font-weight: 500;
+  max-width: 680px; margin-bottom: 56px;
+}
+.section-title em { font-style: italic; font-weight: 400; color: var(--green-deep); }
+
+/* PROBLEM */
+.problem { padding: 92px 0; border-bottom: 1px solid var(--line); }
+.problem-item {
+  display: grid; grid-template-columns: 170px 1.1fr 1fr;
+  gap: 40px; padding: 30px 0;
+  border-top: 1px solid var(--line); align-items: start;
+}
+.problem-item:last-child { border-bottom: 1px solid var(--line); }
+.problem-time { font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--clay); }
+.problem-scene {
+  font-family: 'Fraunces', serif; font-size: 22px;
+  line-height: 1.28; font-weight: 400; color: var(--ink);
+}
+.problem-cost { font-size: 14px; color: var(--ink-soft); line-height: 1.6; padding-top: 4px; }
+
+/* SOLUTION */
+.solution { padding: 92px 0; border-bottom: 1px solid var(--line); }
+.solution-bento {
+  display: grid; grid-template-columns: 1.45fr 1fr;
+  grid-template-rows: auto auto; gap: 18px;
+}
+.bento-card {
+  background: var(--bg-elev); border: 1px solid var(--line);
+  border-radius: 18px; padding: 32px;
+}
+.bento-large { grid-row: 1 / 3; display: flex; flex-direction: column; }
+.bento-icon { width: 40px; height: 40px; margin-bottom: 20px; }
+.bento-card h3 {
+  font-family: 'Fraunces', serif; font-size: 24px;
+  font-weight: 500; margin-bottom: 12px; letter-spacing: -0.01em;
+}
+.bento-large h3 { font-size: 30px; }
+.bento-card p { color: var(--ink-soft); font-size: 15px; line-height: 1.6; }
+.bento-large .snippet {
+  margin-top: 22px; padding: 14px 16px;
+  background: var(--chat-bg); border-radius: 12px;
+  font-size: 13px; line-height: 1.55;
+  border-left: 3px solid var(--green);
+}
+.bento-stat {
+  margin-top: auto; padding-top: 24px;
+  display: flex; align-items: baseline; gap: 12px;
+}
+.bento-stat .num {
+  font-family: 'Fraunces', serif; font-size: 38px;
+  font-weight: 500; color: var(--green-deep); line-height: 1;
+}
+.bento-stat .label { font-size: 13px; color: var(--ink-soft); line-height: 1.4; }
+
+/* PRICING */
+.pricing { padding: 92px 0; border-bottom: 1px solid var(--line); }
+.pricing-grid {
+  display: grid; grid-template-columns: 1fr 1.1fr 1fr;
+  gap: 16px; align-items: stretch;
+}
+.price-card {
+  background: var(--bg-elev); border: 1px solid var(--line);
+  border-radius: 18px; padding: 32px;
+  display: flex; flex-direction: column;
+}
+.price-card.featured { border: 1.5px solid var(--ink); position: relative; }
+.price-card.featured::before {
+  content: ''; position: absolute;
+  top: -1.5px; left: 32px; right: 32px; height: 4px;
+  background: var(--green); border-radius: 0 0 4px 4px;
+}
+.price-tier {
+  font-family: 'JetBrains Mono', monospace; font-size: 11px;
+  color: var(--ink-soft); letter-spacing: 0.04em;
+  margin-bottom: 16px; text-transform: uppercase;
+}
+.price-tier.popular { color: var(--green-deep); }
+.price-amount {
+  font-family: 'Fraunces', serif; font-size: 46px;
+  font-weight: 500; letter-spacing: -0.02em;
+  margin-bottom: 4px; line-height: 1;
+}
+.price-amount .rs-symbol { font-size: 24px; vertical-align: top; margin-right: 2px; }
+.price-amount.free { color: var(--ink-soft); }
+.price-period { font-size: 13px; color: var(--ink-soft); margin-bottom: 22px; }
+.price-desc {
+  font-size: 14px; color: var(--ink-soft);
+  margin-bottom: 22px; line-height: 1.55;
+  padding-bottom: 22px; border-bottom: 1px solid var(--line);
+}
+.price-features { list-style: none; margin-bottom: 26px; flex: 1; }
+.price-features li {
+  font-size: 14px; color: var(--ink);
+  padding: 7px 0; display: flex; gap: 10px; align-items: flex-start;
+}
+.price-features li svg { flex-shrink: 0; margin-top: 4px; color: var(--green-deep); }
+.price-cta {
+  display: block; text-align: center; padding: 12px;
+  border-radius: 10px; font-weight: 600; font-size: 14px;
+  text-decoration: none; font-family: inherit; cursor: pointer;
+  border: none; width: 100%; transition: background 0.15s, color 0.15s;
+}
+.price-cta.outline { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+.price-cta.outline:hover { border-color: var(--ink); }
+.price-cta.solid { background: var(--green); color: var(--green-ink); }
+.price-cta.solid:hover { background: #20bd5a; }
+.price-cta.dark { background: var(--ink); color: var(--bg); }
+.price-cta.dark:hover { background: var(--green-ink); }
+.price-note { margin-top: 28px; text-align: center; font-size: 13px; color: var(--ink-soft); }
+.price-note a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+
+/* SIGNUP + TRUST */
+.signup { padding: 92px 0; border-bottom: 1px solid var(--line); }
+.signup-grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: 60px; align-items: start; }
+.signup-left h2 {
+  font-family: 'Fraunces', serif; font-size: clamp(30px, 4vw, 42px);
+  line-height: 1.05; letter-spacing: -0.02em; font-weight: 500; margin-bottom: 20px;
+}
+.signup-left h2 em { font-style: italic; font-weight: 400; color: var(--green-deep); }
+.signup-left p { color: var(--ink-soft); font-size: 16px; margin-bottom: 36px; line-height: 1.6; max-width: 440px; }
+.trust-list { display: grid; gap: 0; }
+.trust-item {
+  display: flex; gap: 16px; align-items: flex-start;
+  padding: 18px 0; border-top: 1px solid var(--line);
+}
+.trust-item:last-child { border-bottom: 1px solid var(--line); }
+.trust-icon {
+  flex-shrink: 0; width: 38px; height: 38px;
+  background: var(--bg); border: 1px solid var(--line);
+  border-radius: 10px; display: grid; place-items: center;
+}
+.trust-text strong { display: block; font-size: 15px; font-weight: 600; margin-bottom: 2px; }
+.trust-text span { font-size: 13px; color: var(--ink-soft); line-height: 1.5; }
+
+/* FORM */
+.form-card {
+  background: var(--bg-elev); border: 1px solid var(--line);
+  border-radius: 18px; padding: 34px;
+}
+.form-card h3 {
+  font-family: 'Fraunces', serif; font-size: 22px;
+  font-weight: 500; margin-bottom: 6px; letter-spacing: -0.01em;
+}
+.form-sub { font-size: 14px; color: var(--ink-soft); margin-bottom: 26px; }
+.form-row { margin-bottom: 16px; }
+.form-row label {
+  display: block; font-size: 13px;
+  font-weight: 500; margin-bottom: 6px; color: var(--ink);
+}
+.form-row input {
+  width: 100%; padding: 12px 14px;
+  border: 1px solid var(--line); border-radius: 10px;
+  font-size: 15px; font-family: inherit;
+  background: var(--bg); color: var(--ink);
+  transition: border-color 0.15s, background 0.15s;
+}
+.form-row input:focus {
+  outline: none; border-color: var(--green); background: white;
+}
+.phone-prefix { display: flex; align-items: stretch; }
+.phone-prefix .prefix {
+  padding: 12px 14px; border: 1px solid var(--line);
+  border-right: none; border-radius: 10px 0 0 10px;
+  background: var(--bg); font-size: 14px;
+  color: var(--ink-soft); font-family: 'JetBrains Mono', monospace;
+}
+.phone-prefix input { border-radius: 0 10px 10px 0; }
+.form-submit {
+  width: 100%; background: var(--green); color: var(--green-ink);
+  border: none; padding: 15px; border-radius: 10px;
+  font-weight: 600; font-size: 15px; cursor: pointer;
+  font-family: inherit; margin-top: 6px;
+  transition: background 0.15s;
+}
+.form-submit:hover:not(:disabled) { background: #20bd5a; }
+.form-submit:disabled { cursor: default; }
+.form-foot {
+  margin-top: 14px; font-size: 12px;
+  color: var(--ink-faint); text-align: center; line-height: 1.5;
+}
+
+/* FOOTER */
+footer { padding: 56px 0 36px; }
+.footer-inner {
+  display: grid; grid-template-columns: 1.4fr 2fr;
+  gap: 48px; align-items: start; margin-bottom: 36px;
+}
+.footer-brand .logo { margin-bottom: 14px; }
+.footer-brand p { font-size: 13px; color: var(--ink-soft); max-width: 280px; line-height: 1.55; }
+.footer-links { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.footer-col h4 {
+  font-size: 11px; font-family: 'JetBrains Mono', monospace;
+  color: var(--ink-soft); text-transform: uppercase;
+  letter-spacing: 0.06em; margin-bottom: 14px; font-weight: 500;
+}
+.footer-col a {
+  display: block; font-size: 14px; color: var(--ink);
+  text-decoration: none; padding: 4px 0; transition: color 0.15s;
+}
+.footer-col a:hover { color: var(--green-deep); }
+.footer-bottom {
+  border-top: 1px solid var(--line); padding-top: 22px;
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 11px; color: var(--ink-soft);
+  font-family: 'JetBrains Mono', monospace;
+  flex-wrap: wrap; gap: 12px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 880px) {
+  .hero-grid, .signup-grid { grid-template-columns: 1fr; gap: 48px; }
+  .phone-wrap { max-width: 320px; }
+  .hero { padding: 52px 0 80px; }
+  .problem-item { grid-template-columns: 1fr; gap: 12px; padding: 26px 0; }
+  .problem-time { font-size: 12px; }
+  .problem-scene { font-size: 19px; }
+  .solution-bento { grid-template-columns: 1fr; }
+  .bento-large { grid-row: auto; }
+  .pricing-grid { grid-template-columns: 1fr; }
+  .price-card.featured { order: -1; }
+  .footer-inner { grid-template-columns: 1fr; gap: 32px; }
+  .footer-links { grid-template-columns: repeat(2, 1fr); }
+  .nav-links { display: none; }
+  .made-in-india { display: none; }
+  .problem, .solution, .pricing, .signup { padding: 64px 0; }
+}
+@media (max-width: 480px) {
+  .container { padding: 0 20px; }
+  .footer-bottom { flex-direction: column; align-items: flex-start; }
+  .bento-card, .price-card, .form-card { padding: 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .eyebrow-dot { animation: none; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="container nav-inner">
+    <a href="#" class="logo">
+      <span class="logo-mark">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 5L2 22l5.2-1.3c1.4.8 3.1 1.3 4.8 1.3 5.5 0 10-4.5 10-10S17.5 2 12 2zm5.3 14.1c-.2.6-1.3 1.1-1.8 1.2-.5.1-1 .1-1.7-.1-.4-.1-.9-.3-1.5-.5-2.7-1.2-4.5-3.9-4.6-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 .9-2.3c.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .5l-.4.6c-.2.2-.3.4-.1.6.2.4.8 1.3 1.7 2 .9.8 1.6 1 2 1.2.2.1.4.1.5-.1l.7-.8c.2-.2.4-.2.6-.1l1.8.9c.2.1.4.2.5.3.1.2.1.7-.3 1.6z"/></svg>
+      </span>
+      WhatsAppBrain
+    </a>
+    <div class="nav-right">
+      <div class="nav-links">
+        <a href="#problem">Why</a>
+        <a href="#solution">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#signup">Contact</a>
+      </div>
+      <span class="made-in-india">
+        <span class="india-dot"></span>
+        Made in India
+      </span>
+      <a href="#signup" class="nav-cta">Start free</a>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <div class="hero-eyebrow">
+        <span class="eyebrow-dot"></span>
+        Auto-reply active · 24/7 · even at 2 AM
+      </div>
+      <h1>Never lose a customer to <em>slow replies.</em></h1>
+      <p class="hero-sub">Auto-reply on WhatsApp 24/7. Built for Indian small businesses — kirana stores, salons, clinics, tutors, wholesalers. No app to download. No coding. No new number needed.</p>
+      
+      <div class="hero-price">
+        <span class="rs">₹499</span>
+        <span class="per">/month</span>
+      </div>
+      <div class="hero-meta">
+        <span>5-minute setup</span>
+        <span class="sep">·</span>
+        <span>14-day free trial</span>
+        <span class="sep">·</span>
+        <span>No credit card</span>
+      </div>
+      
+      <a href="#signup" class="hero-cta">
+        Start free trial
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+      <p class="hero-note">Works with the WhatsApp you already have. Setup takes one message.</p>
+    </div>
+    
+    <div class="phone-wrap">
+      <div class="phone">
+        <div class="phone-screen">
+          <div class="phone-status">
+            <span>11:47 PM</span>
+            <span>●●●● 4G</span>
+          </div>
+          <div class="phone-header">
+            <div class="phone-avatar">S</div>
+            <div class="phone-header-info">
+              <div class="name">Sharma Beauty Parlour</div>
+              <div class="status">
+                <span class="ai-badge">AI</span>
+                online · auto-reply
+              </div>
+            </div>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" opacity="0.7"><path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 0 0-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z"/></svg>
+          </div>
+          <div class="phone-chat">
+            <div class="msg in">
+              Hi, kya aapke paas hair spa available hai? Kal kab aa sakte hain?
+              <span class="msg-time">11:47</span>
+            </div>
+            <div class="msg out">
+              Namaste! ✨ Yes, hair spa available hai. Kal ke liye <strong>11 AM, 2 PM, aur 5 PM</strong> slots khali hain. Aap kis time prefer karenge?
+              <span class="msg-time">11:47</span>
+            </div>
+            <div class="msg in">
+              2 PM perfect hai
+              <span class="msg-time">11:48</span>
+            </div>
+            <div class="msg out">
+              Done! ✅ Booking confirm — kal 2 PM. Address: Shop 14, Gandhi Market, Indore. See you! 🙏
+              <span class="msg-time">11:48</span>
+            </div>
+            <div class="typing">
+              <span></span><span></span><span></span>
+            </div>
+          </div>
+          <div class="phone-input">
+            <div class="phone-input-box">Type a message</div>
+            <div class="phone-send">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="phone-caption">Tuesday, 11:47 PM · Owner is asleep · Customer is happy</div>
+    </div>
+  </div>
+</section>
+
+<section class="problem" id="problem">
+  <div class="container">
+    <div class="section-eyebrow">/ 01 — The problem</div>
+    <h2 class="section-title">WhatsApp is where your customers are. <em>It's also where you lose them.</em></h2>
+    
+    <div class="problem-list">
+      <div class="problem-item">
+        <div class="problem-time">11:47 PM, Tuesday</div>
+        <div class="problem-scene">A customer messages. You're asleep. By morning, they've already messaged two other shops.</div>
+        <div class="problem-cost">Indian customers expect a reply within minutes. After hours, they don't wait — they just message the next shop in their chat list.</div>
+      </div>
+      <div class="problem-item">
+        <div class="problem-time">2:14 PM, Saturday</div>
+        <div class="problem-scene">Lunch rush. Five customers in the shop, three on WhatsApp. You reply to two. The other two go cold.</div>
+        <div class="problem-cost">Busy hours are when most sales messages come in. They're also when you're least able to type. Every missed message is a missed sale.</div>
+      </div>
+      <div class="problem-item">
+        <div class="problem-time">End of month</div>
+        <div class="problem-scene">You think about hiring someone to manage WhatsApp. ₹8,000/month, minimum. Plus training. Plus they quit in 4 months.</div>
+        <div class="problem-cost">A full-time WhatsApp manager costs ₹8,000–₹15,000/month in most Indian cities. For a small business, that's a salary — not a tool.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="solution" id="solution">
+  <div class="container">
+    <div class="section-eyebrow">/ 02 — What WhatsAppBrain does</div>
+    <h2 class="section-title">It replies. It books. It remembers. <em>You sleep.</em></h2>
+    
+    <div class="solution-bento">
+      <div class="bento-card bento-large">
+        <svg class="bento-icon" viewBox="0 0 40 40" fill="none">
+          <rect x="4" y="8" width="32" height="24" rx="4" stroke="#128C7E" stroke-width="2"/>
+          <path d="M10 16h12M10 22h8" stroke="#128C7E" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="28" cy="22" r="5" fill="#25D366"/>
+          <path d="M26 22l1.5 1.5L30 21" stroke="white" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <h3>AI Auto-Reply</h3>
+        <p>Trains on your products, prices, hours, and FAQs. Replies in Hindi, English, Hinglish — whatever your customer writes in. Handles price queries, stock checks, location, timings. Hands off to you only when it doesn't know the answer.</p>
+        <div class="snippet">
+          <strong>Customer:</strong> Facial kit ka price kya hai?<br>
+          <strong>AI:</strong> Namaste! Facial kits start from ₹699 (herbal) to ₹1,499 (gold). Would you like to book an appointment?
+        </div>
+        <div class="bento-stat">
+          <span class="num">92%</span>
+          <span class="label">of messages answered without human help<br>(based on 1.4M messages, last 90 days)</span>
+        </div>
+      </div>
+      
+      <div class="bento-card">
+        <svg class="bento-icon" viewBox="0 0 40 40" fill="none">
+          <rect x="6" y="8" width="28" height="26" rx="3" stroke="#128C7E" stroke-width="2"/>
+          <path d="M6 14h28M14 4v6M26 4v6" stroke="#128C7E" stroke-width="2" stroke-linecap="round"/>
+          <path d="M14 22l4 4 8-8" stroke="#25D366" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <h3>Appointment Booking</h3>
+        <p>Customer picks a slot in chat. Confirmed in your calendar. Reminders sent automatically. Reschedules handled. No back-and-forth.</p>
+      </div>
+      
+      <div class="bento-card">
+        <svg class="bento-icon" viewBox="0 0 40 40" fill="none">
+          <path d="M6 32V12M6 32h28M12 32v-8M18 32v-14M24 32v-6M30 32v-18" stroke="#128C7E" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="30" cy="14" r="3" fill="#25D366"/>
+        </svg>
+        <h3>Customer Analytics</h3>
+        <p>See who messages most, what they ask, when they convert. Top products, peak hours, lost leads — one simple dashboard.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pricing" id="pricing">
+  <div class="container">
+    <div class="section-eyebrow">/ 03 — Pricing</div>
+    <h2 class="section-title">Less than one coffee a day. <em>More than a full-time hire.</em></h2>
+    
+    <div class="pricing-grid">
+      <div class="price-card">
+        <div class="price-tier">Free</div>
+        <div class="price-amount free">₹0</div>
+        <div class="price-period">forever</div>
+        <p class="price-desc">For trying it out. For very small shops just getting started on WhatsApp.</p>
+        <ul class="price-features">
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>50 chats / month</li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Basic auto-reply rules</li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>1 WhatsApp number</li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Email support</li>
+        </ul>
+        <a href="#signup" class="price-cta outline">Start free</a>
+      </div>
+      
+      <div class="price-card featured">
+        <div class="price-tier popular">Pro · Most businesses pick this</div>
+        <div class="price-amount"><span class="rs-symbol">₹</span>499</div>
+        <div class="price-period">/month · billed monthly · cancel anytime</div>
+        <p class="price-desc">For shops, salons, clinics, and small service businesses that live on WhatsApp.</p>
+        <ul class="price-features">
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><strong>Unlimited chats</strong></li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>AI auto-reply (Hindi + English + Hinglish)</li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Appointment booking</li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Customer analytics dashboard</li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>1 WhatsApp number</li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Priority chat support</li>
+        </ul>
+        <a href="#signup" class="price-cta solid">Start 14-day trial</a>
+      </div>
+      
+      <div class="price-card">
+        <div class="price-tier">Business</div>
+        <div class="price-amount"><span class="rs-symbol">₹</span>999</div>
+        <div class="price-period">/month · for teams</div>
+        <p class="price-desc">For shops with multiple staff, multiple branches, or sending regular updates to customers.</p>
+        <ul class="price-features">
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Everything in Pro</li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Up to 5 team members</li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Broadcast messages</li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>3 WhatsApp numbers</li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Custom AI training</li>
+        </ul>
+        <a href="#signup" class="price-cta dark">Start trial</a>
+      </div>
+    </div>
+    
+    <p class="price-note">All plans include GST invoice · Pay via UPI, Razorpay, or bank transfer · <a href="#signup">Talk to us first →</a></p>
+  </div>
+</section>
+
+<section class="signup" id="signup">
+  <div class="container signup-grid">
+    <div class="signup-left">
+      <div class="section-eyebrow">/ 04 — Get started</div>
+      <h2>Set up in 5 minutes. <em>Replying tonight.</em></h2>
+      <p>Fill the form. We'll send setup instructions on WhatsApp. No credit card. No app to download. Cancel anytime.</p>
+      
+      <div class="trust-list">
+        <div class="trust-item">
+          <div class="trust-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#128C7E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <div class="trust-text">
+            <strong>500+ Indian businesses</strong>
+            <span>Across 27 cities — Indore, Surat, Jaipur, Lucknow, Pune, Coimbatore, and more.</span>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon">
+            <svg width="34" height="20" viewBox="0 0 34 20" fill="none">
+              <rect x="0.5" y="0.5" width="33" height="19" rx="3" stroke="#128C7E" stroke-width="1"/>
+              <text x="17" y="13.5" text-anchor="middle" font-family="Inter, sans-serif" font-size="7" font-weight="700" fill="#128C7E">UPI</text>
+            </svg>
+          </div>
+          <div class="trust-text">
+            <strong>UPI · Razorpay · Bank transfer</strong>
+            <span>Pay the way that's easy for you. Auto-renew or pay manually each month.</span>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#128C7E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+          </div>
+          <div class="trust-text">
+            <strong>GST invoice on every payment</strong>
+            <span>Proper GST-compliant invoice sent to your email within 24 hours. Use it for input tax credit.</span>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="10" stroke="#128C7E" stroke-width="2"/>
+              <circle cx="12" cy="12" r="3" stroke="#128C7E" stroke-width="1.5"/>
+              <path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="#128C7E" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="trust-text">
+            <strong>Made in India. Built for India.</strong>
+            <span>Hosted on Indian servers. Support team in Bangalore & Indore. Understands Hinglish.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <form class="form-card" id="signupForm" novalidate>
+      <h3>Start your 14-day free trial</h3>
+      <p class="form-sub">No credit card needed. We'll set you up on WhatsApp today.</p>
+      
+      <div class="form-row">
+        <label for="biz">Business name</label>
+        <input type="text" id="biz" name="business" placeholder="Sharma Beauty Parlour" required>
+      </div>
+      
+      <div class="form-row">
+        <label for="wa">WhatsApp number</label>
+        <div class="phone-prefix">
+          <span class="prefix">+91</span>
+          <input type="tel" id="wa" name="whatsapp" placeholder="98765 43210" pattern="[0-9 ]{10,12}" required>
+        </div>
+      </div>
+      
+      <div class="form-row">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="sharma@gmail.com" required>
+      </div>
+      
+      <div class="form-row">
+        <label for="city">City</label>
+        <input type="text" id="city" name="city" placeholder="Indore" required>
+      </div>
+      
+      <button type="submit" class="form-submit">Start free trial →</button>
+      <p class="form-foot">By signing up, you agree to our Terms & Privacy Policy. We'll never share your number. Unsubscribe anytime.</p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="#" class="logo">
+          <span class="logo-mark">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 5L2 22l5.2-1.3c1.4.8 3.1 1.3 4.8 1.3 5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg>
+          </span>
+          WhatsAppBrain
+        </a>
+        <p>WhatsApp auto-reply for Indian small businesses. Made in Indore. Hosted in India. Replies in Hinglish.</p>
+      </div>
+      
+      <div class="footer-links">
+        <div class="footer-col">
+          <h4>Product</h4>
+          <a href="#pricing">Pricing</a>
+          <a href="#solution">Features</a>
+          <a href="#problem">Why it matters</a>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <a href="#">About</a>
+          <a href="#signup">Contact</a>
+          <a href="#">Careers</a>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <a href="#">Privacy</a>
+          <a href="#">Terms</a>
+          <a href="#">Refund policy</a>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <a href="#">Help center</a>
+          <a href="#">WhatsApp us</a>
+          <a href="#">hello@whatsappbrain.in</a>
+        </div>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <span>© 2024 WhatsAppBrain Technologies Pvt. Ltd. · Indore, MP</span>
+      <span>GSTIN: 23AABCW1234M1Z5 · Made in India</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Form submit with simple validation + success state
+const form = document.getElementById('signupForm');
+if (form) {
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    
+    // Basic validation
+    const inputs = form.querySelectorAll('input[required]');
+    let valid = true;
+    inputs.forEach(input => {
+      if (!input.value.trim()) {
+        input.style.borderColor = '#B8552F';
+        valid = false;
+      } else {
+        input.style.borderColor = '';
+      }
+    });
+    
+    if (!valid) return;
+    
+    const btn = form.querySelector('.form-submit');
+    const original = btn.textContent;
+    btn.textContent = 'Setting up your account...';
+    btn.disabled = true;
+    btn.style.opacity = '0.7';
+    
+    setTimeout(() => {
+      btn.textContent = '✓ Check your WhatsApp';
+      btn.style.background = '#128C7E';
+      btn.style.color = 'white';
+      btn.style.opacity = '1';
+      
+      setTimeout(() => {
+        btn.textContent = original;
+        btn.disabled = false;
+        btn.style.background = '';
+        btn.style.color = '';
+        form.reset();
+      }, 3500);
+    }, 1500);
+  });
+  
+  // Clear error state on input
+  form.querySelectorAll('input').forEach(input => {
+    input.addEventListener('input', () => {
+      input.style.borderColor = '';
+    });
+  });
+}
+
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', (e) => {
+    const id = a.getAttribute('href');
+    if (id === '#' || id.length < 2) return;
+    const target = document.querySelector(id);
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+
+// Pause chat animations when phone is off-screen (perf)
+const phoneChat = document.querySelector('.phone-chat');
+if (phoneChat && 'IntersectionObserver' in window) {
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      phoneChat.style.animationPlayState = entry.isIntersecting ? 'running' : 'paused';
+    });
+  });
+  io.observe(phoneChat);
+}
+</script>
+
+</body>
+</html>
